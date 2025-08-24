@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreatheWise - User Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* Global disable all animations and transitions */
+    * {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+
+    /* Ensure theme options show active state properly */
+    .theme-option.active {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+    
+         /* No transitions */
+     .app-layout,
+     .app-layout * {
+       transition: none !important;
+     }
+    
+         /* No theme toggle transitions */
+     .theme-toggle {
+       transition: none !important;
+     }
+    
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Ensure proper theme loading */
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: none;
+    }
+    
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: block;
+    }
+    
+    [data-theme="light"] .theme-toggle .icon-sun {
+      display: block;
+    }
+    
+    [data-theme="light"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    /* Enhanced dark mode styling */
+    [data-theme="dark"] {
+      --bg: #0b1320;
+      --text: #e5e7eb;
+      --text-primary: #e5e7eb;
+      --text-secondary: #9ca3af;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --border-color: #334155;
+      --bg-secondary: #374151;
+    }
+
+    /* Dark mode specific enhancements */
+    [data-theme="dark"] .sensor-card {
+      background: #1e293b;
+      border-color: #334155;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    
+
+    [data-theme="dark"] .main-header {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    [data-theme="dark"] .theme-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #e5e7eb;
+    }
+
+    [data-theme="dark"] .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 20px rgba(8, 193, 103, 0.3);
+    }
+
+    [data-theme="dark"] .user-button {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #e5e7eb;
+    }
+
+    [data-theme="dark"] .user-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 20px rgba(8, 193, 103, 0.3);
+    }
+
+    [data-theme="dark"] .logout-btn {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    [data-theme="dark"] .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    [data-theme="dark"] .user-dropdown {
+      background: #1e293b;
+      border-color: #334155;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] .theme-option {
+      background: #1e293b;
+      border-color: #334155;
+      color: #e5e7eb;
+    }
+
+    [data-theme="dark"] .theme-option:hover {
+      border-color: #08c167;
+      box-shadow: 0 0 20px rgba(8, 193, 103, 0.3);
+    }
+
+    [data-theme="dark"] .theme-option.active {
+      background: rgba(8, 193, 103, 0.1);
+      border-color: #08c167;
+    }
+
+    /* Dark mode sensor status colors */
+    [data-theme="dark"] .sensor-status.good {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    [data-theme="dark"] .sensor-status.moderate {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    [data-theme="dark"] .sensor-status.poor {
+      background: rgba(251, 146, 60, 0.2);
+      color: #fdba74;
+    }
+
+    [data-theme="dark"] .sensor-status.severe {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    /* Dark mode light indicators */
+    [data-theme="dark"] .sensor-card::after {
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    [data-theme="dark"] .sensor-card::before {
+      opacity: 0.9;
+    }
+
+    /* Dark mode background */
+    [data-theme="dark"] body {
+      background-image: url('../img/background-dark.jpg');
+    }
+
+    /* Dark mode text shadows */
+    [data-theme="dark"] .main-title {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] .sensor-value {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Force dark mode styles to override external CSS */
+    [data-theme="dark"] .app-layout {
+      background: #0b1320;
+    }
+
+    [data-theme="dark"] .main {
+      background: #0b1320;
+      margin-left: 0;
+      width: 100%;
+    }
+
+    [data-theme="dark"] .sensor-grid {
+      background: transparent;
+    }
+
+    [data-theme="dark"] .view-container {
+      background: transparent;
+    }
+
+    /* Ensure dark mode text colors */
+    [data-theme="dark"] .main-title,
+    [data-theme="dark"] .subtitle,
+    [data-theme="dark"] .sensor-icon span,
+    [data-theme="dark"] .sensor-value,
+    [data-theme="dark"] .sensor-unit {
+      color: #e5e7eb;
+    }
+
+    /* Dark mode sensor card borders */
+    [data-theme="dark"] .sensor-card {
+      border: 1px solid #334155;
+    }
+
+    /* Dark mode header background */
+    [data-theme="dark"] .main-header {
+      background: rgba(30, 41, 59, 0.95);
+      border-bottom: 1px solid #334155;
+    }
+
+    /* Full width layout adjustments */
+    .main {
+      margin-left: 0 !important;
+      width: 100% !important;
+      padding-left: 20px;
+      padding-right: 20px;
+      box-sizing: border-box;
+      position: relative;
+      left: 0;
+      right: 0;
+    }
+
+    .main-header {
+      width: 100%;
+      margin-left: 0;
+      box-sizing: border-box;
+    }
+
+    .sensor-grid {
+      width: 100% !important;
+      height: calc(100vh - 120px) !important;
+      margin: 0 !important;
+      padding: 20px !important;
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      grid-template-rows: repeat(2, 1fr) !important;
+      gap: 20px !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      align-items: stretch !important;
+      justify-items: stretch !important;
+      position: relative !important;
+      left: 0 !important;
+      right: 0 !important;
+      max-width: none !important;
+    }
+
+    .view-container {
+      width: 100%;
+      height: calc(100vh - 100px);
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      position: relative;
+      left: 0;
+      right: 0;
+    }
+
+         .sensor-card {
+       width: 100%;
+       height: 100%;
+       min-height: 180px;
+       max-height: none;
+       box-sizing: border-box;
+       word-wrap: break-word;
+       overflow-wrap: break-word;
+       display: flex;
+       flex-direction: column;
+       justify-content: space-between;
+       padding: 20px;
+       position: relative;
+       left: 0;
+       right: 0;
+       margin: 0;
+       border-radius: 12px;
+       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+       overflow: hidden;
+       cursor: pointer;
+     }
+
+         .sensor-card::before {
+       content: '';
+       position: absolute;
+       top: 0;
+       left: 0;
+       right: 0;
+       height: 4px;
+       background: var(--green);
+       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+     }
+
+         .sensor-card::after {
+       content: '';
+       position: absolute;
+       top: 16px;
+       right: 16px;
+       width: 12px;
+       height: 12px;
+       border-radius: 50%;
+       background: var(--green);
+       box-shadow: 0 0 8px var(--green);
+     }
+
+         .sensor-card:hover {
+       cursor: pointer;
+     }
+
+    
+
+    /* Status-based light indicator colors */
+    .sensor-card[data-status="good"]::after {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .sensor-card[data-status="moderate"]::after {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .sensor-card[data-status="poor"]::after {
+      background: #f97316;
+      box-shadow: 0 0 8px #f97316;
+    }
+
+    .sensor-card[data-status="severe"]::after {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .sensor-card[data-status="normal"]::after {
+      background: #6b7280;
+      box-shadow: 0 0 8px #6b7280;
+    }
+
+    /* Status-based top border colors */
+    .sensor-card[data-status="good"]::before {
+      background: #10b981;
+    }
+
+    .sensor-card[data-status="moderate"]::before {
+      background: #f59e0b;
+    }
+
+    .sensor-card[data-status="poor"]::before {
+      background: #f97316;
+    }
+
+    .sensor-card[data-status="severe"]::before {
+      background: #ef4444;
+    }
+
+    .sensor-card[data-status="normal"]::before {
+      background: #6b7280;
+    }
+
+    /* Ensure main content area is properly positioned */
+    .app-layout {
+      width: 100%;
+      height: 100vh;
+      box-sizing: border-box;
+      overflow: hidden;
+      position: relative;
+      left: 0;
+      right: 0;
+    }
+
+    /* Force full width layout */
+    body, html {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+      position: relative;
+      left: 0;
+      right: 0;
+    }
+
+    /* Override external CSS app-layout */
+    .app-layout {
+      display: block !important;
+      grid-template-columns: none !important;
+      width: 100% !important;
+      height: 100vh !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      position: relative !important;
+      left: 0 !important;
+      right: 0 !important;
+    }
+
+    /* Optimize sensor card content for primary focus */
+    .sensor-icon {
+      flex: 0 0 auto;
+      margin-bottom: 12px;
+    }
+
+    .sensor-icon span {
+      font-size: clamp(0.875rem, 2vw, 1rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sensor-value {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      margin: 6px 0;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sensor-unit {
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+      flex: 0 0 auto;
+      text-align: center;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .sensor-status {
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 0 0 auto;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 6px;
+      line-height: 1.2;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Reset button styling */
+         .reset-btn {
+       position: absolute;
+       top: 8px;
+       right: 8px;
+       width: 24px;
+       height: 24px;
+       border: none;
+       border-radius: 50%;
+       background: rgba(239, 68, 68, 0.1);
+       color: #ef4444;
+       font-size: 16px;
+       font-weight: bold;
+       cursor: pointer;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       z-index: 10;
+       opacity: 0;
+       transform: scale(0.8);
+     }
+
+    .sensor-card:hover .reset-btn {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+         .reset-btn:hover {
+       background: rgba(239, 68, 68, 0.2);
+       color: #dc2626;
+       box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+     }
+
+    /* Dark mode reset button */
+    [data-theme="dark"] .reset-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    [data-theme="dark"] .reset-btn:hover {
+      background: rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Responsive grid adjustments for full screen layout */
+    /* REMOVED - All responsive breakpoints deleted */
+
+    /* Fix for very small screens */
+    /* REMOVED - Very small screen breakpoint deleted */
+
+    /* Ensure header fits properly */
+    .main-header {
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .header-left {
+      max-width: 60%;
+      overflow: hidden;
+    }
+
+    .header-right {
+      max-width: 40%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-title {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subtitle {
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Ensure sensor cards fit properly */
+    .sensor-icon span {
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sensor-value {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .sensor-unit {
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+    }
+
+    .sensor-status {
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Override external CSS hover effects to prevent floating */
+    .sensor-card:hover {
+      transform: none !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+      transition: none !important;
+    }
+
+    .sensor-card:hover::before {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .sensor-card:hover::after {
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    [data-theme="dark"] .sensor-card:hover {
+      transform: none !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+      transition: none !important;
+    }
+
+    [data-theme="light"] .sensor-card:hover {
+      transform: none !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+      transition: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout" data-theme="light">
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="main-title">BreatheWise</h1>
+          <p class="subtitle">User Dashboard - Air Quality Monitoring</p>
+        </div>
+        <div class="header-right">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <div class="user-menu">
+            <button class="user-button" id="userMenuBtn">
+              <svg class="user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Demo User</span>
+              <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6,9 12,15 18,9"/>
+              </svg>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="dropdown-section">
+                <h4>Theme</h4>
+                <div class="theme-options">
+                  <button class="theme-option" data-theme="light">
+                    <div class="theme-preview light-preview"></div>
+                    <span>Light Mode</span>
+                  </button>
+                  <button class="theme-option" data-theme="dark">
+                    <div class="theme-preview dark-preview"></div>
+                    <span>Dark Mode</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="logout-btn" id="logoutBtn">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16,17 21,12 16,7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Log Out
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <div class="view-container active" id="dashboard-view">
+        <!-- Sensor Readings Grid -->
+        <section class="sensor-grid">
+          <div class="sensor-card" id="co2-card" data-status="moderate">
+            <button class="reset-btn" aria-label="Reset card">×</button>
+            <div class="sensor-icon">
+              <span>Carbon Dioxide</span>
+            </div>
+            <div class="sensor-value" id="co2-value">850</div>
+            <div class="sensor-unit">ppm</div>
+            <div class="sensor-status moderate">Moderate</div>
+          </div>
+          
+          <div class="sensor-card" id="voc-card" data-status="moderate">
+            <button class="reset-btn" aria-label="Reset card">×</button>
+            <div class="sensor-icon">
+              <span>Air Toxins</span>
+            </div>
+            <div class="sensor-value" id="voc-value">305</div>
+            <div class="sensor-unit">ppb</div>
+            <div class="sensor-status moderate">Moderate</div>
+          </div>
+          
+          <div class="sensor-card" id="pm25-card" data-status="good">
+            <button class="reset-btn" aria-label="Reset card">×</button>
+            <div class="sensor-icon">
+              <span>Fine Particles</span>
+            </div>
+            <div class="sensor-value" id="pm25-value">7.0</div>
+            <div class="sensor-unit">µg/m³</div>
+            <div class="sensor-status good">Good</div>
+          </div>
+          
+          <div class="sensor-card" id="temp-card" data-status="normal">
+            <button class="reset-btn" aria-label="Reset card">×</button>
+            <div class="sensor-icon">
+              <span>Temperature</span>
+            </div>
+            <div class="sensor-value" id="temp-value">1.9</div>
+            <div class="sensor-unit">°C</div>
+            <div class="sensor-status">Normal</div>
+          </div>
+          
+          <div class="sensor-card" id="humidity-card" data-status="normal">
+            <button class="reset-btn" aria-label="Reset card">×</button>
+            <div class="sensor-icon">
+              <span>Humidity</span>
+            </div>
+            <div class="sensor-value" id="humidity-value">45</div>
+            <div class="sensor-unit">%</div>
+            <div class="sensor-status">Normal</div>
+          </div>
+          
+          <div class="sensor-card" id="pressure-card" data-status="normal">
+            <button class="reset-btn" aria-label="Reset card">×</button>
+            <div class="sensor-icon">
+              <span>Pressure</span>
+            </div>
+            <div class="sensor-value" id="pressure-value">1013</div>
+            <div class="sensor-unit">hPa</div>
+            <div class="sensor-status">Normal</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/mock.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // User menu toggle
+      const userMenuBtn = document.getElementById('userMenuBtn');
+      const userDropdown = document.getElementById('userDropdown');
+      
+      if (userMenuBtn && userDropdown) {
+        userMenuBtn.addEventListener('click', function() {
+          userDropdown.classList.toggle('active');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+            userDropdown.classList.remove('active');
+          }
+        });
+      }
+
+      // Theme toggle functionality
+      const themeToggle = document.getElementById('themeToggle');
+      const appLayout = document.querySelector('.app-layout');
+      const themeOptions = document.querySelectorAll('.theme-option');
+      
+      function setTheme(theme) {
+        console.log('Setting theme to:', theme); // Debug log
+        
+        // Set theme on both app-layout and document
+        appLayout.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+        document.body.setAttribute('data-theme', theme);
+        
+        // Save to localStorage
+        localStorage.setItem('theme', theme);
+        
+        // Update theme option active states
+        themeOptions.forEach(option => {
+          option.classList.remove('active');
+          if (option.dataset.theme === theme) {
+            option.classList.add('active');
+          }
+        });
+
+        // Update theme toggle icon
+        const iconSun = themeToggle.querySelector('.icon-sun');
+        const iconMoon = themeToggle.querySelector('.icon-moon');
+        
+        if (theme === 'dark') {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+          console.log('Dark mode activated'); // Debug log
+        } else {
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+          console.log('Light mode activated'); // Debug log
+        }
+
+        
+      }
+      
+      // Check for system theme preference
+      function getSystemTheme() {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      }
+      
+      if (themeToggle && appLayout) {
+        themeToggle.addEventListener('click', function() {
+          console.log('Theme toggle clicked'); // Debug log
+          const currentTheme = appLayout.getAttribute('data-theme');
+          const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+          console.log('Switching from', currentTheme, 'to', newTheme); // Debug log
+          setTheme(newTheme);
+        });
+      }
+      
+      // Theme option click handlers
+      themeOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          console.log('Theme option clicked:', this.dataset.theme); // Debug log
+          const selectedTheme = this.dataset.theme;
+          setTheme(selectedTheme);
+          userDropdown.classList.remove('active');
+        });
+      });
+      
+      // Load saved theme or use system preference
+      const savedTheme = localStorage.getItem('theme');
+      const systemTheme = getSystemTheme();
+      const initialTheme = savedTheme || systemTheme;
+      console.log('Initial theme:', initialTheme, 'Saved:', savedTheme, 'System:', systemTheme); // Debug log
+      setTheme(initialTheme);
+
+      // Listen for system theme changes
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          if (!localStorage.getItem('theme')) { // Only auto-switch if user hasn't set a preference
+            console.log('System theme changed to:', e.matches ? 'dark' : 'light'); // Debug log
+            setTheme(e.matches ? 'dark' : 'light');
+          }
+        });
+      }
+
+      // Logout functionality
+      const logoutBtn = document.getElementById('logoutBtn');
+      
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+          if (confirm('Are you sure you want to log out?')) {
+            // Clear user session
+            localStorage.removeItem('user');
+            // Redirect to login page
+            window.location.href = 'login.html';
+          }
+        });
+      }
+
+      // Sensor card animations and interactions
+      const sensorCards = document.querySelectorAll('.sensor-card');
+      
+      sensorCards.forEach(card => {
+        // Store original values for reset functionality
+        const originalValues = {
+          co2: { value: 850, status: 'moderate' },
+          voc: { value: 305, status: 'moderate' },
+          pm25: { value: 7.0, status: 'good' },
+          temp: { value: 1.9, status: 'normal' },
+          humidity: { value: 45, status: 'normal' },
+          pressure: { value: 1013, status: 'normal' }
+        };
+
+        card.addEventListener('click', function(e) {
+          // Don't trigger card click if reset button was clicked
+          if (e.target.classList.contains('reset-btn')) {
+            return;
+          }
+
+          // Do nothing - no animations at all
+          return;
+        });
+        
+        
+      });
+
+      // Reset button functionality
+      const resetButtons = document.querySelectorAll('.reset-btn');
+      
+      resetButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.stopPropagation(); // Prevent card click event
+          
+          const card = this.closest('.sensor-card');
+          const cardId = card.id.replace('-card', '');
+          
+          // Get original values for this card
+          const originalValues = {
+            co2: { value: 850, status: 'moderate' },
+            voc: { value: 305, status: 'moderate' },
+            pm25: { value: 7.0, status: 'good' },
+            temp: { value: 1.9, status: 'normal' },
+            humidity: { value: 45, status: 'normal' },
+            pressure: { value: 1013, status: 'normal' }
+          };
+          
+          const original = originalValues[cardId];
+          
+          if (original) {
+            // Reset card to original state
+            card.style.transform = '';
+            card.style.boxShadow = '';
+            card.setAttribute('data-status', original.status);
+            
+            // Reset value and status
+            const valueEl = card.querySelector('.sensor-value');
+            const statusEl = card.querySelector('.sensor-status');
+            
+            if (valueEl) {
+              animateValue(valueEl, parseFloat(valueEl.textContent), original.value, 800);
+            }
+            
+            if (statusEl) {
+              statusEl.className = `sensor-status ${original.status}`;
+              statusEl.textContent = original.status.charAt(0).toUpperCase() + original.status.slice(1);
+            }
+            
+            // Add reset feedback animation
+            card.style.boxShadow = '0 0 20px rgba(239, 68, 68, 0.3)';
+            
+            setTimeout(() => {
+              card.style.boxShadow = '';
+            }, 300);
+          }
+        });
+      });
+      
+      // Helper function to get status color
+      function getStatusColor(status) {
+        const colors = {
+          'good': '#10b981',
+          'moderate': '#f59e0b',
+          'poor': '#f97316',
+          'severe': '#ef4444',
+          'normal': '#6b7280'
+        };
+        return colors[status] || '#6b7280';
+      }
+
+      // Animate value changes function
+      function animateValue(element, start, end, duration) {
+        const startTime = performance.now();
+        const startValue = start;
+        const change = end - start;
+        
+        function updateValue(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          // Easing function for smooth animation
+          const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+          const currentValue = startValue + (change * easeOutQuart);
+          
+          // Format the value based on the sensor type
+          const formattedValue = Number.isInteger(end) ? Math.round(currentValue) : currentValue.toFixed(1);
+          element.textContent = formattedValue;
+          
+          if (progress < 1) {
+            requestAnimationFrame(updateValue);
+          }
+        }
+        
+        requestAnimationFrame(updateValue);
+      }
+
+      // Update sensor values with animation
+      function updateSensorValues() {
+        const sensors = [
+          { id: 'co2', value: 850, unit: 'ppm', status: 'moderate', name: 'Carbon Dioxide' },
+          { id: 'voc', value: 305, unit: 'ppb', status: 'moderate', name: 'Air Toxins' },
+          { id: 'pm25', value: 7.0, unit: 'µg/m³', status: 'good', name: 'Fine Particles' },
+          { id: 'temp', value: 1.9, unit: '°C', status: 'normal', name: 'Temperature' },
+          { id: 'humidity', value: 45, unit: '%', status: 'normal', name: 'Humidity' },
+          { id: 'pressure', value: 1013, unit: 'hPa', status: 'normal', name: 'Pressure' }
+        ];
+
+        sensors.forEach(sensor => {
+          const valueEl = document.getElementById(`${sensor.id}-value`);
+          const statusEl = document.querySelector(`#${sensor.id}-card .sensor-status`);
+          const cardEl = document.getElementById(`${sensor.id}-card`);
+          
+          if (valueEl) {
+            const currentValue = parseFloat(valueEl.textContent);
+            const newValue = sensor.value;
+            
+            // Only animate if value actually changed
+            if (currentValue !== newValue) {
+              // Add animation class
+              valueEl.classList.add('animating');
+              
+              // Animate the value change
+              animateValue(valueEl, currentValue, newValue, 1000);
+              
+              // Remove animation class after animation
+              setTimeout(() => {
+                valueEl.classList.remove('animating');
+              }, 1000);
+            }
+          }
+          
+          if (statusEl && sensor.status) {
+            const currentStatus = statusEl.textContent.toLowerCase();
+            if (currentStatus !== sensor.status) {
+              // Add status change animation
+              statusEl.classList.add('changing');
+              statusEl.className = `sensor-status ${sensor.status}`;
+              statusEl.textContent = sensor.status.charAt(0).toUpperCase() + sensor.status.slice(1);
+              
+              // Remove animation class
+              setTimeout(() => {
+                statusEl.classList.remove('changing');
+              }, 400);
+            }
+          }
+          
+          // Update the data-status attribute for light indicator colors
+          if (cardEl && sensor.status) {
+            cardEl.setAttribute('data-status', sensor.status);
+          }
+        });
+      }
+
+      // Start periodic data updates
+      function startDataUpdates() {
+        setInterval(() => {
+          // Simulate real-time updates with slight variations
+          updateSensorValues();
+        }, 5000); // Update every 5 seconds
+      }
+
+      // Initialize animations and start updates
+      startDataUpdates();
+
+      // Cleanup function to reset all cards to original state
+      function resetAllCards() {
+        sensorCards.forEach(card => {
+          // Force immediate reset
+          card.style.transform = '';
+          card.style.boxShadow = '';
+          card.style.transition = '';
+          
+          // Clear any pending timeouts
+          if (card._clickTimeout) {
+            clearTimeout(card._clickTimeout);
+            card._clickTimeout = null;
+          }
+          if (card._statusTimeout) {
+            clearTimeout(card._statusTimeout);
+            card._statusTimeout = null;
+          }
+        });
+      }
+
+      // Force reset function for emergency use
+      function forceResetCard(cardId) {
+        const card = document.getElementById(cardId);
+        if (card) {
+          card.style.transform = '';
+          card.style.boxShadow = '';
+          card.style.transition = '';
+          
+          // Clear all timeouts
+          if (card._clickTimeout) {
+            clearTimeout(card._clickTimeout);
+            card._clickTimeout = null;
+          }
+          if (card._statusTimeout) {
+            clearTimeout(card._statusTimeout);
+            card._statusTimeout = null;
+          }
+        }
+      }
+
+      // Reset all cards on page load to ensure clean state
+      resetAllCards();
+
+      // Add a global reset function that can be called if needed
+      window.resetAllSensorCards = resetAllCards;
+      window.forceResetCard = forceResetCard;
+
+      // Add keyboard shortcut for emergency reset (Ctrl+R)
+      document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'r') {
+          e.preventDefault();
+          resetAllCards();
+          console.log('All cards reset via keyboard shortcut');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
